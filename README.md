@@ -9,7 +9,7 @@ port 8080, written in COBOL: [`pot.cbl`](pot.cbl). Every cobolverse entry carrie
 
 ## Status
 
-Builds a native Linux binary with ferrobol from the branch of [cobolverse/ferrobol#25](https://github.com/cobolverse/ferrobol/pull/25) (the native backend on byte storage, with C calls). It builds on [#21](https://github.com/cobolverse/ferrobol/pull/21) (byte storage, tables of records, reference modification), [#22](https://github.com/cobolverse/ferrobol/pull/22) (`SET ... TO TRUE`, `INSPECT CONVERTING`, arithmetic in conditions), [#23](https://github.com/cobolverse/ferrobol/pull/23) (`CALL` of C functions on the VM) and [#24](https://github.com/cobolverse/ferrobol/pull/24) (the native backend on Linux). Once those merge, pin `FERROBOL_REV` to a commit on main.
+Builds a native Linux binary with ferrobol from the branch of [cobolverse/ferrobol#26](https://github.com/cobolverse/ferrobol/pull/26) (native speed), on top of [#25](https://github.com/cobolverse/ferrobol/pull/25) (the native backend on byte storage, with C calls). They build on [#21](https://github.com/cobolverse/ferrobol/pull/21) (byte storage, tables of records, reference modification), [#22](https://github.com/cobolverse/ferrobol/pull/22) (`SET ... TO TRUE`, `INSPECT CONVERTING`, arithmetic in conditions), [#23](https://github.com/cobolverse/ferrobol/pull/23) (`CALL` of C functions on the VM) and [#24](https://github.com/cobolverse/ferrobol/pull/24) (the native backend on Linux). Once those merge, pin `FERROBOL_REV` to a commit on main.
 
 ## How it works
 
