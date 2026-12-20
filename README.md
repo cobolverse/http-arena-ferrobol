@@ -9,7 +9,7 @@ port 8080, written in COBOL: [`pot.cbl`](pot.cbl). Every cobolverse entry carrie
 
 ## Status
 
-Builds with ferrobol from the branch of [cobolverse/ferrobol#23](https://github.com/cobolverse/ferrobol/pull/23), which adds `CALL` of C functions on top of [#21](https://github.com/cobolverse/ferrobol/pull/21) (byte storage, tables of records, reference modification) and [#22](https://github.com/cobolverse/ferrobol/pull/22) (`SET ... TO TRUE`, `INSPECT CONVERTING`, arithmetic in conditions). The pot runs on ferrobol's bytecode VM. Once those merge, pin `FERROBOL_REV` to a commit on main.
+Builds a native Linux binary with ferrobol from the branch of [cobolverse/ferrobol#25](https://github.com/cobolverse/ferrobol/pull/25) (the native backend on byte storage, with C calls). It builds on [#21](https://github.com/cobolverse/ferrobol/pull/21) (byte storage, tables of records, reference modification), [#22](https://github.com/cobolverse/ferrobol/pull/22) (`SET ... TO TRUE`, `INSPECT CONVERTING`, arithmetic in conditions), [#23](https://github.com/cobolverse/ferrobol/pull/23) (`CALL` of C functions on the VM) and [#24](https://github.com/cobolverse/ferrobol/pull/24) (the native backend on Linux). Once those merge, pin `FERROBOL_REV` to a commit on main.
 
 ## How it works
 
@@ -47,7 +47,3 @@ Not submitted. The hackathon takes a folder `frameworks/<name>/` in a pull reque
 public; to keep the code private until the results, the rules allow a Dockerfile that is one
 `FROM` line naming a public image pinned by digest, with the source made public by
 2027-01-01.
-
-## What the compiler still needs
-
-- For speed: a Linux target for the native backend (ELF, the C library instead of kernel32), working on the byte storage the VM now has. Until then the pot runs on the bytecode VM.

@@ -1,22 +1,20 @@
-# pot.cbl -> ferrobol (a COBOL compiler in Rust: bytecode VM, Cranelift native backend)
-# ferrobol's native backend writes Windows executables only, so the pot runs on its VM.
-# The pinned commit is the head of cobolverse/ferrobol#23 (CALL of C functions, on top
-# of #21 byte storage and #22 statements) until those merge.
+# pot.cbl -> ferrobol (a COBOL compiler in Rust) -> Cranelift -> one native Linux binary
+# The pinned commit is the head of cobolverse/ferrobol#25 (the native backend on byte
+# storage, with C calls), which builds on #21-#24, until those merge.
 FROM rust:1-slim-trixie AS build
 RUN apt-get update \
  && apt-get install -y --no-install-recommends git ca-certificates \
  && rm -rf /var/lib/apt/lists/*
-ARG FERROBOL_REV=fcdec4ca5c171db8b1cee87c820f1889afedf142
+ARG FERROBOL_REV=6aba32ee31e040bd87d2f3ca5bd05ddab89dc671
 RUN git clone -q https://github.com/cobolverse/ferrobol /ferrobol \
  && git -C /ferrobol checkout -q $FERROBOL_REV \
  && RUSTUP_TOOLCHAIN=stable cargo build -q --release --manifest-path /ferrobol/Cargo.toml
 WORKDIR /src
 COPY pot.cbl .
-# compile only (disassemble), so an unsupported feature fails the build
-RUN /ferrobol/target/release/ferrobol pot.cbl --asm > /dev/null
+# --native writes pot.exe (an ELF program on Linux, linked by cc)
+RUN /ferrobol/target/release/ferrobol pot.cbl --native --no-run
 
 FROM debian:trixie-slim
-COPY --from=build /ferrobol/target/release/ferrobol /usr/local/bin/ferrobol
-COPY --from=build /src/pot.cbl /pot.cbl
+COPY --from=build /src/pot.exe /pot
 EXPOSE 8080
-CMD ["ferrobol", "/pot.cbl"]
+CMD ["/pot"]
