@@ -5,7 +5,7 @@ FROM rust:1-slim-trixie AS build
 RUN apt-get update \
  && apt-get install -y --no-install-recommends git ca-certificates \
  && rm -rf /var/lib/apt/lists/*
-ARG FERROBOL_REV=6aba32ee31e040bd87d2f3ca5bd05ddab89dc671
+ARG FERROBOL_REV=74cc3815c0e407cc1a2b0e9412c377de0931be51
 RUN git clone -q https://github.com/cobolverse/ferrobol /ferrobol \
  && git -C /ferrobol checkout -q $FERROBOL_REV \
  && RUSTUP_TOOLCHAIN=stable cargo build -q --release --manifest-path /ferrobol/Cargo.toml
