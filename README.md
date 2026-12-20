@@ -9,7 +9,7 @@ port 8080, written in COBOL: [`pot.cbl`](pot.cbl). Every cobolverse entry carrie
 
 ## Status
 
-Not yet: ferrobol can't `CALL` a C function, and its native backend writes Windows executables only. See *What the compiler still needs*.
+Builds with ferrobol from the branch of [cobolverse/ferrobol#23](https://github.com/cobolverse/ferrobol/pull/23), which adds `CALL` of C functions on top of [#21](https://github.com/cobolverse/ferrobol/pull/21) (byte storage, tables of records, reference modification) and [#22](https://github.com/cobolverse/ferrobol/pull/22) (`SET ... TO TRUE`, `INSPECT CONVERTING`, arithmetic in conditions). The pot runs on ferrobol's bytecode VM. Once those merge, pin `FERROBOL_REV` to a commit on main.
 
 ## How it works
 
@@ -50,7 +50,4 @@ public; to keep the code private until the results, the rules allow a Dockerfile
 
 ## What the compiler still needs
 
-- `CALL` of a C function (FFI), with `BY VALUE` and `BY REFERENCE` arguments and `RETURNING`; today a `CALL` must name a program in the same file.
-- Byte-exact storage for records passed to C: `BINARY-LONG` (native byte order), `BINARY-CHAR UNSIGNED`, the `sockaddr_in` and `epoll_event` layouts.
-- Reference modification of a subscripted item, `MENU-NAME(MI)(1:MV)` (the first error ferrobol reports on pot.cbl, line 279).
-- A Linux target for the native backend (ELF, the C library instead of kernel32), or the pot runs on the bytecode VM.
+- For speed: a Linux target for the native backend (ELF, the C library instead of kernel32), working on the byte storage the VM now has. Until then the pot runs on the bytecode VM.
