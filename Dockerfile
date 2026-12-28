@@ -1,6 +1,6 @@
 # pot.cbl -> ferrobol (a COBOL compiler in Rust) -> Cranelift -> one native Linux binary
-# The pinned commit is the head of cobolverse/ferrobol#26 (native speed), which builds
-# on #21-#25 (byte storage, C calls, the Linux native backend), until those merge.
+# The pinned commit is on ferrobol's main: cobolverse/ferrobol#26 (native speed), on top of
+# #21-#25 (byte storage, C calls, the Linux native backend).
 FROM rust:1-slim-trixie AS build
 RUN apt-get update \
  && apt-get install -y --no-install-recommends git ca-certificates \
